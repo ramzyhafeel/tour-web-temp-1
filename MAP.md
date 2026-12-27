@@ -1,0 +1,25 @@
+# Sri Lanka destination map
+
+The built-in image generation tool produced the watercolor background. The website uses [the 768 px AVIF](public/images/island-map.avif) and [the 896 px WebP fallback](public/images/island-map.webp). The illustration is stylized. Its pins indicate approximate locations for discovery, with no route guidance. Destination photographs come from the existing project.
+
+## Artwork prompt
+
+> Create a portrait 2:3 illustrated travel map of Sri Lanka for a premium travel website. Only the illustrated art itself, edge to edge, no UI. North up, accurate geographic outline, isolated island entirely visible, northern Jaffna peninsula at 9% from top, southern tip Dondra at 92% from top, the entire island fills about 75% of the image width. Delicate vintage gouache and watercolor tourism poster on lightly textured paper. Pale powder blue ocean with a few small white ripples, tiny sailboats, a traditional outrigger fishing boat, a little blue whale, flying seabirds and a fine compass rose out at sea. Lush light green island with subtle patchwork of emerald forests and lime rice fields, central highland ridges in the south, thin cream roads, light sandy shore. Scatter charming, miniature, hand-painted, finely detailed vignettes in the appropriate locations: palmyra trees and red tiled temple near northern tip, tiny domed white stupas north central, rocky Sigiriya mesa near center, eastern palm beaches, little elephants, little tea terraces near center south, a tiny blue hill-country train and arched bridge, Colombo skyline west coast and little white lighthouse on southwest point. Keep each motif small and well spaced, lots of breathing room for overlay pins to be added later. Balanced, exquisite printed travel atlas illustration. No other countries, no India. Absolutely no typography, no letters, no words, no place labels, no map markers or dots, no borders, no icons, no watermarks.
+
+## Destination notes
+
+[The stop list](src/data/mapStops.js) pairs existing destination guides with map positions, recommended visit times and highlights. The tour opens on Udawalawe National Park, the seventh of twelve stops. Full GPS map opens `/map` with the selected stop in React Router state. Direct visits start on Sigiriya. Displayed distances use approximate great-circle distances rounded to the nearest five kilometres, measured from central [Colombo](https://en.wikipedia.org/wiki/Colombo). Driving distances vary by route and can be much longer.
+
+The Udawalawe guide draws on [Sri Lanka Tourism](https://www.srilanka.travel/attractions/udawalawe-national-park). The [park coordinates](https://en.wikipedia.org/wiki/Udawalawe_National_Park) give a straight-line distance of about 130 km. The elephant image is illustrative and comes from the existing gallery.
+
+The other reference locations include [Sigiriya](https://en.wikipedia.org/wiki/Sigiriya), [Kandy](https://en.wikipedia.org/wiki/Kandy), [Ella](https://www.sltda.gov.lk/storage/common_media/ELLA_VOLUME_1_Part_A_compressed679831860.pdf#page=15), [Nuwara Eliya](https://en.wikipedia.org/wiki/Nuwara_Eliya), [Galle](https://en.wikipedia.org/wiki/Galle), [Mirissa](https://en.wikipedia.org/wiki/Mirissa), [Yala National Park](https://www.yalasrilanka.lk/), [Anuradhapura](https://en.wikipedia.org/wiki/Anuradhapura), [Trincomalee](https://en.wikipedia.org/wiki/Trincomalee) and [Arugam Bay](https://en.wikipedia.org/wiki/Arugam_Bay).
+
+## Geographic map
+
+[Geographic points and highlights](src/data/mapLocations.js) use the locations above, with coordinates for [Galle Fort](https://en.wikipedia.org/wiki/Galle_Fort), [Ella](https://en.wikipedia.org/wiki/Ella,_Sri_Lanka) and [Yala](https://en.wikipedia.org/wiki/Yala_National_Park). Park markers represent general areas. Confirm entrances and routes with a guide. The website does not read the visitor's location.
+
+The page loads [Leaflet](https://leafletjs.com/) on demand. Street maps use [OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/), terrain uses [OpenTopoMap](https://wiki.openstreetmap.org/wiki/OpenTopoMap) with OpenStreetMap and SRTM data, and satellite imagery uses NASA Blue Marble from [GIBS](https://nasa-gibs.github.io/gibs-api-docs/access-basics/). Satellite is a regional overview with a native maximum zoom of 8. The local outline in `src/data/sri-lanka.json` uses the Sri Lanka geometry from [Natural Earth 1:50m country boundaries](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson), rounded to four decimal places. It stays under the tiles if a service fails.
+
+Browsers request map images directly. Keep visible credit, browser caching and the origin referrer. Public tile services have usage and availability limits. Arrange dedicated tile hosting for high traffic. Update `src/components/map/createMap.js`, the image allowlist in `vercel.json` and privacy copy together when changing providers.
+
+Run `node scripts/check-atlas.mjs` against the production preview with Puppeteer Core available as described in README.md. It verifies all three live services and needs internet access.

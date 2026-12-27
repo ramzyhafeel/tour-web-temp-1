@@ -1,0 +1,592 @@
+/* A session's first landing. All moving parts share one clock. */
+.arrival {
+  --flight: 5.8s;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  padding: 0;
+  border-radius: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 54% 43%, #24544a 0%, #0a312e 47%, #061e20 100%);
+  color: white;
+}
+.arrival[open] {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  padding: clamp(18px, 4vh, 52px) 5vw clamp(26px, 8vh, 94px);
+  animation: land-in-ceylon var(--flight) linear both;
+}
+.arrival::backdrop {
+  background: transparent;
+}
+/* No offscreen layout or image requests behind the full-screen welcome. */
+.arrival[open] ~ .home-sections {
+  content-visibility: hidden;
+  contain-intrinsic-block-size: 4000px;
+}
+.flight-head,
+.skip-flight,
+.salute,
+.boarding,
+.ticket-head,
+.ticket-route,
+.land-now,
+.stub {
+  display: flex;
+  align-items: center;
+}
+.flight-head {
+  width: 100%;
+  justify-content: space-between;
+  align-self: start;
+  z-index: 1;
+}
+.skip-flight {
+  gap: 9px;
+  min-height: 44px;
+  padding: 9px 17px;
+  border-radius: 40px;
+  border: 1px solid #fff7;
+  background: #06232280;
+  font-size: 14px;
+  font-weight: 500;
+}
+.skip-flight:hover {
+  color: var(--ink);
+  background: var(--gold);
+}
+.arrival-sky,
+.windrose {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.arrival-sky {
+  inset: -10%;
+  background:
+    linear-gradient(#041a1b66, #041a1bd9),
+    url('/images/sigiriya-800.avif') center/cover;
+  opacity: 0.38;
+  animation: sky-flight var(--flight) ease-out both;
+}
+.windrose {
+  width: min(88vw, 108vh);
+  top: 44%;
+  left: 50%;
+  color: #ffdc93;
+  opacity: 0.26;
+  transform: translate(-50%, -50%);
+  animation: orient var(--flight) ease-out both;
+}
+.invitation {
+  align-self: center;
+  text-align: center;
+  width: 100%;
+  min-width: 0;
+  animation: takeoff var(--flight) both;
+}
+.salute {
+  justify-content: center;
+  gap: 1.3em;
+  font: 600 clamp(11px, 1vw, 17px) var(--font-sans);
+  letter-spacing: 0.31em;
+  text-transform: uppercase;
+}
+.salute span {
+  font: italic 600 1.95em var(--font-serif);
+  letter-spacing: 0;
+  color: var(--gold);
+  text-transform: none;
+}
+.salute:before,
+.salute:after {
+  content: '';
+  width: 4vw;
+  height: 1px;
+  background: var(--gold);
+}
+.island-mask {
+  display: grid;
+  justify-content: center;
+  line-height: 1.1;
+  font: 800 min(15.7vw, 26vh)/1.1 var(--font-sans);
+  letter-spacing: -0.068em;
+  text-transform: uppercase;
+  margin: 0.025em auto 0.075em;
+  filter: drop-shadow(0 5px 13px #0005);
+}
+.island-mask span {
+  grid-area: 1/1;
+  display: block;
+  padding-right: 0.066em;
+  background-color: #e3c78b;
+  background-size: cover;
+  background-position: center 45%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.land-sigiriya {
+  background-image: linear-gradient(100deg, #ffd59077, #fff3), url('/images/sigiriya-800.avif');
+}
+.land-ella {
+  background-image: linear-gradient(90deg, #f8d18833, #fff2), url('/images/ella-800.avif');
+  animation: island-two var(--flight) both;
+}
+.land-mirissa {
+  background-image: linear-gradient(90deg, #f8d1881a, #fff3), url('/images/mirissa-800.avif');
+  animation: island-three var(--flight) both;
+}
+.flight-scenes {
+  display: grid;
+  font: 600 clamp(11px, 1vw, 16px) var(--font-sans);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+.flight-scenes span {
+  grid-area: 1/1;
+  animation: stop-one var(--flight) both;
+}
+.flight-scenes span:nth-child(2) {
+  animation-name: stop-two;
+}
+.flight-scenes span:nth-child(3) {
+  animation-name: stop-three;
+}
+.boarding {
+  background: #fff8e9;
+  color: var(--ink);
+  width: min(620px, 92vw);
+  border-radius: 20px;
+  box-shadow: 0 20px 55px #031b1e66;
+  align-items: stretch;
+  animation: pass-in var(--flight) both;
+}
+.ticket {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 30px;
+}
+.ticket-head,
+.ticket-route {
+  justify-content: space-between;
+}
+.ticket-head,
+.ticket small,
+.land-now small {
+  display: block;
+  font: 700 10px/1.5 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.ticket-head {
+  display: flex;
+  color: #576759;
+}
+.ticket-route {
+  gap: 12px;
+  margin: 17px 0;
+}
+.ticket-route strong {
+  display: block;
+  font: 700 39px/1.08 var(--font-serif);
+  letter-spacing: -0.04em;
+}
+.ticket-route > div:last-child {
+  text-align: right;
+}
+.ticket-route > svg {
+  width: 50%;
+  flex: 1;
+  min-width: 0;
+  overflow: visible;
+}
+.plane-path {
+  offset-path: path('M8 51 Q120 -30 232 51');
+  animation: approach var(--flight) linear both;
+}
+.runway {
+  height: 3px;
+  border-radius: 5px;
+  background: #e1dccf;
+  overflow: hidden;
+}
+.runway i {
+  display: block;
+  height: 100%;
+  background: #b67c23;
+  transform-origin: left;
+  animation: distance var(--flight) linear both;
+}
+.stub {
+  position: relative;
+  justify-content: center;
+  width: 23%;
+  border-left: 2px dashed #d9ccb5;
+}
+.stub:before,
+.stub:after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: #0c302e;
+  border-radius: 50%;
+  left: -12px;
+  top: -11px;
+}
+.stub:after {
+  bottom: -11px;
+  top: auto;
+}
+.land-now {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  width: 76px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--gold);
+  background: var(--ink);
+  gap: 7px;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.stub .orbit {
+  pointer-events: none;
+  position: absolute;
+  width: 90px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed #946623;
+  animation: orbit 8s linear infinite;
+}
+.land-now:active {
+  transform: scale(0.93);
+}
+.land-now small {
+  font-size: 9px;
+  color: white;
+}
+.stamp {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  position: absolute;
+  font: 800 11px/1.45 var(--font-sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  aspect-ratio: 1;
+  width: 94px;
+  border-radius: 50%;
+  background: #fff1d9;
+  color: #9f4a19;
+  border: 5px double;
+  pointer-events: none;
+  animation: stamped var(--flight) both;
+}
+@keyframes land-in-ceylon {
+  0%,
+  89% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sky-flight {
+  from {
+    transform: scale(1.15);
+    opacity: 0.09;
+  }
+  82% {
+    opacity: 0.38;
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
+@keyframes orient {
+  0% {
+    transform: translate(-50%, -50%) scale(0.72) rotate(-20deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.09) rotate(15deg);
+  }
+}
+@keyframes takeoff {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.94);
+  }
+  11% {
+    opacity: 1;
+    transform: none;
+  }
+  84% {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+@keyframes pass-in {
+  0%,
+  5% {
+    opacity: 0;
+    transform: translateY(80%) rotate(-4deg);
+  }
+  16%,
+  87% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(80%) rotate(3deg);
+  }
+}
+@keyframes island-two {
+  0%,
+  27% {
+    clip-path: inset(100% 0 0);
+  }
+  38%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+@keyframes island-three {
+  0%,
+  54% {
+    clip-path: inset(100% 0 0);
+  }
+  65%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+@keyframes stop-one {
+  0%,
+  27% {
+    opacity: 1;
+  }
+  32%,
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes stop-two {
+  0%,
+  32% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  37%,
+  54% {
+    opacity: 1;
+    transform: none;
+  }
+  59%,
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes stop-three {
+  0%,
+  59% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  64%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes approach {
+  0%,
+  12% {
+    offset-distance: 0%;
+  }
+  81%,
+  100% {
+    offset-distance: 100%;
+  }
+}
+@keyframes distance {
+  0%,
+  12% {
+    transform: scaleX(0);
+  }
+  81%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes stamped {
+  0%,
+  78% {
+    transform: scale(2.1) rotate(-35deg);
+    opacity: 0;
+  }
+  82%,
+  100% {
+    transform: scale(1) rotate(-12deg);
+    opacity: 1;
+  }
+}
+@media (max-width: 690px) {
+  .land-ella {
+    background-image: linear-gradient(90deg, #f8d18833, #fff2), url('/images/ella-480.avif');
+  }
+  .land-mirissa {
+    background-image: linear-gradient(90deg, #f8d1881a, #fff3), url('/images/mirissa-480.avif');
+  }
+  .arrival[open] {
+    padding: 22px 5vw max(30px, 8svh);
+  }
+  .skip-flight {
+    font-size: 12px;
+    padding-inline: 12px;
+    gap: 4px;
+  }
+  .ticket {
+    padding: 18px 14px;
+  }
+  .ticket-route {
+    margin: 14px 0;
+    gap: 6px;
+  }
+  .ticket-route strong {
+    font-size: 28px;
+  }
+  .ticket small,
+  .ticket-head,
+  .land-now small {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+  .ticket-head span:last-child {
+    display: none;
+  }
+  .land-now {
+    width: 50px;
+    gap: 1px;
+  }
+  .land-now svg {
+    width: 16px;
+  }
+  .stamp {
+    width: 60px;
+    font-size: 8px;
+    border-width: 3px;
+  }
+  .stub {
+    width: 26%;
+  }
+  .island-mask {
+    font-size: min(26vw, 16svh);
+    line-height: 0.89;
+    margin: 26px auto;
+  }
+  .island-mask span {
+    max-width: 4em;
+    justify-self: center;
+  }
+  .salute {
+    letter-spacing: 0.2em;
+    gap: 0.65em;
+  }
+  .windrose {
+    width: 135vw;
+  }
+}
+@media (max-width: 550px) {
+  .land-sigiriya {
+    background-image: linear-gradient(100deg, #ffd59077, #fff3), url('/images/sigiriya-phone.avif');
+  }
+  .arrival-sky {
+    background-image: linear-gradient(#041a1b66, #041a1bd9), url('/images/sigiriya-phone.avif');
+  }
+}
+@media (max-width: 690px), (max-height: 540px) {
+  .stub .orbit {
+    width: 58px;
+  }
+}
+@media (max-height: 540px) {
+  .arrival[open] {
+    padding: 10px 4vw 18px;
+  }
+  .island-mask {
+    font-size: min(14vw, 18vh);
+    margin: 4px auto;
+  }
+  .arrival .brand img {
+    height: 36px;
+    width: 36px;
+  }
+  .arrival .brand span {
+    font-size: 22px;
+  }
+  .ticket {
+    padding: 10px 18px;
+  }
+  .ticket-route {
+    margin: 4px 0;
+  }
+  .ticket-route > svg {
+    max-height: 32px;
+  }
+  .ticket-route strong {
+    font-size: 25px;
+  }
+  .ticket small,
+  .ticket-head {
+    font-size: 8px;
+  }
+  .land-now {
+    width: 50px;
+    gap: 2px;
+  }
+  .stamp {
+    width: 64px;
+    font-size: 8px;
+  }
+  .boarding {
+    width: min(430px, 90vw);
+  }
+  .salute {
+    font-size: 9px;
+  }
+  .island-mask span {
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay,
+  .arrival[open] {
+    display: none;
+  }
+}

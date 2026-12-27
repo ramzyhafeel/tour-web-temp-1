@@ -1,0 +1,467 @@
+:root {
+  --glide: cubic-bezier(0.2, 0.85, 0.22, 1);
+  --sweep: cubic-bezier(0.74, 0, 0.22, 1);
+  --scene: 6.8s;
+}
+.airscape {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  z-index: -2;
+  overflow: hidden;
+}
+.airscape .scenery.departing {
+  z-index: -3;
+}
+.airscape .scenery.waiting {
+  opacity: 0;
+  z-index: -4;
+}
+.airscape .scenery.entering {
+  z-index: -2;
+}
+.hero .playback svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.hero .pitch {
+  width: min(100%, 620px);
+}
+.hero .pitch p {
+  min-height: 3.24em;
+}
+.rise {
+  display: inline-block;
+  white-space: nowrap;
+}
+.rise span {
+  display: inline-block;
+}
+.hero .thumbs picture {
+  overflow: hidden;
+}
+.hero .scene-clock {
+  display: block;
+  position: absolute;
+  bottom: -5px;
+  left: 9%;
+  height: 3px;
+  width: 82%;
+  border-radius: 5px;
+  background: var(--gold);
+  transform-origin: left;
+}
+.hero .thumbs button[aria-pressed='true']:before {
+  outline-color: var(--gold);
+}
+.replay:hover {
+  color: var(--gold);
+}
+@media (max-width: 700px) {
+  .hero .pitch {
+    width: 100%;
+  }
+  .hero .pitch p {
+    min-height: 4.65em;
+  }
+  .hero .controls {
+    gap: 7px;
+  }
+  .hero .controls .circle {
+    width: 37px;
+    height: 37px;
+  }
+  .hero .scene-label {
+    bottom: calc(5svh + 1px);
+  }
+  .hero .scene-clock {
+    bottom: -4px;
+    height: 2px;
+  }
+}
+@media (max-width: 370px) {
+  .hero .controls {
+    gap: 5px;
+  }
+  .hero .controls .circle {
+    width: 34px;
+    height: 34px;
+  }
+  .hero .scene-label a {
+    font-size: 11px;
+    gap: 4px;
+  }
+}
+@media (max-width: 700px) and (max-height: 710px) {
+  .hero .scene-label {
+    bottom: 22px;
+  }
+  .hero .pitch p {
+    min-height: 4.35em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .playback,
+  .hero .scene-clock {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Wipe across the outgoing panorama, with a soft dark edge. */
+  .hero {
+    --edge: inset(0 0 0 100%);
+  }
+  .hero.reverse {
+    --edge: inset(0 100% 0 0);
+  }
+  .hero .entering {
+    animation: reveal-scene 1.02s var(--sweep) both;
+  }
+  .hero .departing {
+    animation: leave-scene 0.85s ease both;
+  }
+  .hero .scenery:is(.entering, .initial) img {
+    animation: panorama calc(var(--scene) + 0.5s) ease-out both;
+  }
+  .hero .scene-clock {
+    animation: scene-time var(--scene) linear both;
+  }
+  .hero.stopped :is(.scene-clock, .scenery img),
+  body:has(dialog[open]) .hero :is(.scene-clock, .scenery img) {
+    animation-play-state: paused;
+  }
+  .hero .scene-copy .kicker,
+  .mast .crumb {
+    animation: float-in 0.6s var(--glide) 0.12s backwards;
+  }
+  .hero .rise span {
+    animation: letter-rise 0.74s var(--glide) calc(0.12s + var(--letter) * 0.037s) backwards;
+  }
+  .hero em .rise span {
+    animation-delay: calc(0.24s + var(--letter) * 0.037s);
+  }
+  .hero .scene-copy p,
+  .mast .wrap > p {
+    animation: float-in 0.7s var(--glide) 0.42s backwards;
+  }
+  .hero .pitch .actions,
+  .hero .controls {
+    animation: float-in 0.7s var(--glide) 0.54s backwards;
+  }
+  .hero .thumbs button {
+    animation: float-in 0.66s var(--glide) calc(0.5s + var(--order) * 0.07s) backwards;
+  }
+  .scene-label a span,
+  .counter > span {
+    animation: float-in 0.48s var(--glide) 0.14s backwards;
+  }
+  body:has(.arrival[open]) :is(.hero, .topbar) * {
+    animation-play-state: paused !important;
+  }
+  .mast-word {
+    display: inline-block;
+    animation: letter-rise 0.75s var(--glide) calc(0.1s + var(--word) * 0.055s) backwards;
+  }
+  .mast .photo img {
+    animation: approach-landscape 4.3s ease-in-out 0.35s forwards;
+  }
+  @keyframes approach-landscape {
+    to {
+      transform: scale(1.065);
+    }
+  }
+  .mast .wrap {
+    animation: float-in 0.5s var(--glide);
+  }
+  .counter b {
+    transform-origin: left;
+    transition: width 0.64s var(--glide);
+  }
+  .topbar .header-inner {
+    animation: drop-in 0.7s var(--glide) backwards;
+  }
+  header.topbar {
+    transition: transform 0.32s var(--glide);
+  }
+  .dropdown[open] > div {
+    animation: menu-open 0.32s var(--glide) both;
+    transform-origin: top;
+  }
+  .dropdown summary svg,
+  .faq summary svg,
+  .detail summary svg {
+    transition: transform 0.32s var(--glide);
+  }
+  .dropdown[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .dropdown[open] a,
+  .drawer[open] nav a {
+    animation: float-in 0.4s var(--glide) calc(60ms + var(--order) * 31ms) backwards;
+  }
+  .drawer[open] {
+    animation: drawer-in 0.43s var(--glide);
+  }
+  dialog:not(.arrival)[open]::backdrop {
+    animation: fade-in 0.29s ease-out;
+  }
+  .quick[open],
+  .lightbox[open] {
+    animation: dialog-in 0.38s var(--glide);
+  }
+  .lightbox[open] .photo {
+    animation: photo-in 0.38s var(--glide);
+  }
+  .plan .fields:not([hidden]),
+  .plan .service-options:not([hidden]),
+  .plan h2,
+  .draft {
+    animation: float-in 0.45s var(--glide);
+  }
+  .service-options label,
+  .choices label {
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      box-shadow 0.25s;
+  }
+  main details[open] > *:not(summary) {
+    animation: float-in 0.36s var(--glide);
+  }
+  @supports (interpolate-size: allow-keywords) {
+    main details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.38s var(--glide),
+        content-visibility 0.38s allow-discrete;
+    }
+    main details[open]::details-content {
+      block-size: auto;
+    }
+  }
+  .filters button,
+  .choices label,
+  .hero .thumbs button::before {
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      outline-color 0.32s,
+      color 0.3s,
+      scale 0.3s;
+  }
+  .btn svg,
+  .text-link svg,
+  .dest-link svg,
+  .tour svg,
+  .place svg,
+  .service svg,
+  .place > div,
+  .gallery button > svg {
+    transition:
+      transform 0.44s var(--glide),
+      color 0.3s;
+  }
+  .hero .thumbs img,
+  .tour img,
+  .place img,
+  .gallery button img,
+  .option img {
+    transition: transform 1.05s var(--glide);
+  }
+  :is(button, .btn):active {
+    scale: 0.96;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.btn, .text-link):hover svg:last-child {
+      transform: translateX(4px);
+    }
+    :is(.tour, .service, .place):hover svg:last-child {
+      transform: translate(4px, -4px);
+    }
+    .dest-link:hover svg {
+      transform: rotate(46deg);
+    }
+    .place:hover > div {
+      transform: translateY(-7px);
+    }
+    .hero .thumbs button:hover img,
+    .place:hover img,
+    .gallery button:hover img {
+      transform: scale(1.09);
+    }
+    .tour:hover img,
+    .option:hover img {
+      transform: scale(1.055);
+    }
+    .gallery button:hover > svg {
+      transform: scale(1.1) rotate(-6deg);
+    }
+    .filters button:hover {
+      scale: 1.035;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .hero .airscape,
+    .mast .photo,
+    .callout .photo img {
+      animation: depth linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .topbar:after {
+      content: '';
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--gold);
+      transform-origin: left;
+      animation: scene-time linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @keyframes depth {
+    to {
+      translate: 0 14%;
+    }
+  }
+  @keyframes letter-rise {
+    from {
+      clip-path: inset(0 -35% 110% -35%);
+      opacity: 0;
+      transform: translateY(0.51em) rotate(3deg);
+    }
+    to {
+      clip-path: inset(-50% -35% -50% -35%);
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes float-in {
+    from {
+      opacity: 0;
+      translate: 0 20px;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes drop-in {
+    from {
+      opacity: 0;
+      translate: 0 -18px;
+    }
+  }
+  @keyframes drawer-in {
+    from {
+      opacity: 0.55;
+      translate: 100% 0;
+    }
+  }
+  @keyframes menu-open {
+    from {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.96);
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(26px) scale(0.96);
+    }
+  }
+  @keyframes photo-in {
+    from {
+      opacity: 0.55;
+      transform: scale(0.965);
+    }
+  }
+  @keyframes panorama {
+    from {
+      transform: scale(1.095);
+    }
+    to {
+      transform: scale(1.002);
+    }
+  }
+  @keyframes reveal-scene {
+    from {
+      clip-path: var(--edge);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes leave-scene {
+    0% {
+      opacity: 1;
+    }
+    65%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes scene-time {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+:is(.thumbs button, .drawer nav a, .dropdown a):nth-child(1) {
+  --order: 0;
+}
+:is(.thumbs button, .drawer nav a, .dropdown a):nth-child(2) {
+  --order: 1;
+}
+:is(.thumbs button, .drawer nav a, .dropdown a):nth-child(3) {
+  --order: 2;
+}
+:is(.thumbs button, .drawer nav a):nth-child(4) {
+  --order: 3;
+}
+:is(.thumbs button, .drawer nav a):nth-child(5) {
+  --order: 4;
+}
+.drawer nav a:nth-child(n + 6) {
+  --order: 5;
+}
+.island-totals {
+  display: flex;
+  gap: clamp(15px, 4vw, 54px);
+  margin-top: 24px;
+}
+.island-totals a {
+  font-weight: 500;
+  font-size: clamp(14px, 1.2vw, 17px);
+  color: var(--muted);
+}
+.island-totals a:hover {
+  text-decoration: underline;
+}
+.tally {
+  display: block;
+  height: 1.25em;
+  overflow: hidden;
+  font: 600 clamp(44px, 4vw, 64px)/1.25 var(--font-serif);
+  color: var(--ink);
+}
+.tally span {
+  display: block;
+}
+.tally > span {
+  transform: translateY(calc(1.25em - 100%));
+}
+.arrival .skip-flight:focus-visible {
+  outline: 2px solid var(--gold);
+  box-shadow: none;
+}
