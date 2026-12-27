@@ -5,6 +5,7 @@ import Seo from './components/seo/Seo';
 import { lazyWhenVisible } from './utils/lazyWhenVisible';
 import ScrollToTop from './components/ScrollToTop';
 import Navbar from './components/layout/Navbar';
+import { Snowfall } from './components/ChristmasDecor';
 
 import Home from './pages/Home';
 
@@ -43,6 +44,7 @@ export default function App() {
       <ScrollToTop />
       <Motion />
       <Seo path={pathname} />
+      <Snowfall />
 
       <div className="min-h-screen">
         <Navbar />

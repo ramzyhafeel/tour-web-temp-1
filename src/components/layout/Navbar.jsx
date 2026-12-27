@@ -4,6 +4,7 @@ import { ArrowUpRight, ChevronDown, Menu, X, Search, Mail, FaWhatsapp } from '@c
 import { navLinks, moreLinks, site } from '../../data/site';
 import { createWhatsAppLink } from '../../lib/whatsapp';
 import Brand from './Brand';
+import { ChristmasLights } from '../ChristmasDecor';
 const PlanMyTripModal = lazy(() => import('../ui/PlanMyTripModal'));
 const SiteSearch = lazy(() => import('./SiteSearch'));
 function NavItem({ item: [label, to] }) {
@@ -68,6 +69,7 @@ export default function Navbar() {
         Skip to content
       </a>
       <header ref={header} className="topbar solid">
+        <ChristmasLights />
         <div className="wide header-inner">
           <Brand />
           <nav className="desktop-nav" aria-label="Main">

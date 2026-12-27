@@ -6,6 +6,7 @@
 @import './styles/island.css';
 @import './styles/destination-map.css';
 @import './styles/featured-tours.css';
+@import './styles/christmas.css';
 @font-face {
   font-family: Inter;
   src: url('/fonts/inter.woff2') format('woff2');
